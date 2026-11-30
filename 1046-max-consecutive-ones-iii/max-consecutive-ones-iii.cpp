@@ -1,5 +1,5 @@
 class Solution {
-    // nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
+    // nums = [1,1,1,0,0,0,1,1], k = 2
 public:
     int longestOnes(vector<int>& nums, int k) {
         int left = 0;
