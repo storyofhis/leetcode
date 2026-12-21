@@ -3,31 +3,27 @@ class Solution {
     // char:   t h e _ s k y _ i s _  b  l  u  e
 public:
     string reverseWords(string s) {
-        int n = s.size(); // 15
+        int n = s.size();
         int i = 0;
-        vector<string> words;
-
-        while (i < n) { // i = 0, 3, 7, 10, 15 (berhenti)
-            // lewati spasi
-            while (i < n && s[i] == ' ') i++; // 3→4, 7→8, 10→11
+        
+        vector<string> res;
+        while (i < n) {
+            while (i < n && s[i] == ' ') i++;
             if (i >= n) break;
 
-            // ambil satu kata
-            int start = i; // 0, 4, 8, 11
-            while (i < n && s[i] != ' ') i++; // berhenti di 3, 7, 10, 15
-            // substr(start, panjang): panjang = i - start
-            words.push_back(s.substr(start, i - start));
-            // (0,3)="the", (4,3)="sky", (8,2)="is", (11,4)="blue"
-        }
+            int start = i;
+            while (i < n && s[i] != ' ') i++;
 
-        reverse(words.begin(), words.end()); // [blue, is, sky, the]
-
-        // gabungkan dengan tepat satu spasi
-        string result;
-        for (int j = 0; j < words.size(); j++) {
-            if (j > 0) result += ' ';
-            result += words[j];
+            res.push_back(s.substr(start, i -  start));
         }
-        return result; // "blue is sky the"
+        
+        reverse(res.begin(), res.end());
+
+        string ans;
+        for (int j = 0; j < (int)res.size(); j++) {
+            if (j > 0) ans += ' '; // j > 0 -> j index ke space nya itu sendiri
+            ans += res[j];
+        }
+        return ans;
     }
 };
